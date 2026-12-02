@@ -1,5 +1,5 @@
 from app.db import 连接
-from app.modules import 插脊枚举
+from app.modules import 插脊枚举, 描述符世代钉
 
 STUBS = [
     "同口再插拒",
@@ -55,5 +55,11 @@ def 初始化库() -> None:
             )
     if c.execute("SELECT COUNT(*) FROM 宿主口册").fetchone()[0] == 0:
         插脊枚举.演示清台(c)
+    # 描述符世代钉：建世代表，并预置口甲有树且旧世代一行（口乙作邻口对照）
+    描述符世代钉.初始化世代(c)
+    描述符世代钉.预置口甲旧代(c)
+    c.execute(
+        "UPDATE 空桩 SET 状态='实装' WHERE 名='描述符世代钉'"
+    )
     c.commit()
     c.close()

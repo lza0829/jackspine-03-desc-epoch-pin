@@ -228,6 +228,376 @@ tr:last-child td {
   color: var(--破);
   font-weight: 700;
 }
+.提示.通 {
+  color: var(--通);
+}
+.字淡 {
+  color: var(--字淡);
+}
+code {
+  font-family: var(--牌);
+  font-size: 0.85em;
+  background: rgba(226, 160, 58, 0.12);
+  color: var(--琥珀);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   描述符世代钉：世代列 / 证据灯 / 摘要 / 核对点 / 口卡 / 闸表单
+   --------------------------------------------------------------------------- */
+.权威标 {
+  color: var(--琥珀);
+  font-weight: 700;
+}
+.权威条 {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid var(--线);
+  border-radius: 999px;
+  background: rgba(28, 34, 43, 0.72);
+  font-size: 0.86rem;
+  color: var(--字);
+}
+.只读标 {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.08rem 0.42rem;
+  border: 1px solid var(--琥珀深);
+  border-radius: 999px;
+  color: var(--琥珀);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.世代值 {
+  font-family: var(--牌);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--琥珀);
+}
+.世代值.幽灵 {
+  color: var(--破);
+  text-decoration: line-through wavy var(--破);
+  text-decoration-thickness: 1px;
+  cursor: help;
+}
+.对拍 {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.小节题 {
+  font-family: var(--牌);
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.7rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--琥珀深);
+}
+
+/* 证据灯徽 */
+.灯 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--线);
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.灯点 {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.灯.亮 {
+  color: var(--通);
+  border-color: rgba(61, 155, 132, 0.5);
+  background: rgba(61, 155, 132, 0.1);
+}
+.灯.亮 .灯点 {
+  box-shadow: 0 0 8px 2px rgba(61, 155, 132, 0.55);
+  animation: 灯呼吸 2.4s ease-in-out infinite;
+}
+.灯.撕 {
+  color: var(--破);
+  border-color: rgba(212, 101, 90, 0.55);
+  background: rgba(212, 101, 90, 0.1);
+}
+.灯.撕 .灯点 {
+  box-shadow: 0 0 7px 1px rgba(212, 101, 90, 0.5);
+}
+.灯.空 {
+  color: var(--字淡);
+}
+.戳号 {
+  font-family: var(--牌);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--字淡);
+  letter-spacing: 0.02em;
+}
+@keyframes 灯呼吸 {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* 世代摘要字段格 */
+.世代格 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.7rem 0;
+}
+.世代字段 {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 5.2rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--线);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.2);
+}
+.世代字段 em {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--字淡);
+}
+.世代字段 b {
+  font-family: var(--牌);
+  font-size: 1.02rem;
+  color: var(--字);
+}
+.世代字段.飞 {
+  border-color: var(--琥珀深);
+  background: rgba(226, 160, 58, 0.1);
+}
+.世代字段.飞 b {
+  color: var(--琥珀);
+}
+
+/* 核对点清单 */
+.核对点 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+.核对点 li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  padding: 0.28rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.核对点 li.点过 {
+  border-left: 2px solid var(--通);
+}
+.核对点 li.点破 {
+  border-left: 2px solid var(--破);
+  background: rgba(212, 101, 90, 0.08);
+}
+.点态 {
+  font-family: var(--牌);
+  font-weight: 700;
+}
+.点过 .点态 {
+  color: var(--通);
+}
+.点破 .点态 {
+  color: var(--破);
+}
+.点名 {
+  font-weight: 700;
+}
+.点码 {
+  font-family: var(--牌);
+  font-size: 0.74rem;
+  color: var(--琥珀);
+  border: 1px solid var(--琥珀深);
+  border-radius: 3px;
+  padding: 0 0.35rem;
+  white-space: nowrap;
+}
+.点破 .点码 {
+  color: var(--破);
+  border-color: rgba(212, 101, 90, 0.6);
+}
+.点详情 {
+  color: var(--字淡);
+  font-size: 0.82rem;
+  flex-basis: 100%;
+  padding-left: 1.55rem;
+}
+
+/* 枚口核页：世代口卡组 */
+.世代卡组 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+.世代卡 {
+  background: var(--墨浅);
+  border: 1px solid var(--线);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.世代卡.通 {
+  border-left: 3px solid var(--通);
+}
+.世代卡.破 {
+  border-left: 3px solid var(--破);
+}
+.世代卡头 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+.世代卡名 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 1.02rem;
+}
+.世代卡名 b {
+  font-family: var(--牌);
+  font-size: 1.12rem;
+}
+.世代卡右 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.口态标 {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--线);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--字淡);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+button.升代钮 {
+  padding: 0.34rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+/* 枚举树 / 接口占位页：证据条带 */
+.证据条带 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.证据卡 {
+  background: var(--墨浅);
+  border: 1px solid var(--线);
+  border-radius: 6px;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.证据卡.通 {
+  border-top: 2px solid var(--通);
+}
+.证据卡.破 {
+  border-top: 2px solid var(--破);
+}
+.证据卡头 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.证据卡头 b {
+  font-family: var(--牌);
+  font-size: 1.02rem;
+}
+.证据小字 {
+  color: var(--字淡);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* 世代闸钉占位表单 */
+.闸表单 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px dashed var(--琥珀深);
+  border-radius: 6px;
+  background: rgba(226, 160, 58, 0.05);
+}
+.闸表单 label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--字淡);
+  font-weight: 600;
+}
+.闸表单 select,
+.闸表单 input {
+  font-family: var(--正);
+  font-size: 0.9rem;
+  color: var(--字);
+  background: var(--墨);
+  border: 1px solid var(--线);
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+  min-width: 11rem;
+}
+.闸表单 input[type="number"] {
+  min-width: 5.5rem;
+  width: 5.5rem;
+}
+.闸表单 select:focus,
+.闸表单 input:focus {
+  outline: none;
+  border-color: var(--琥珀);
+}
+.表单注 {
+  flex-basis: 100%;
+  color: var(--字淡);
+  font-size: 0.78rem;
+}
 
 @media (max-width: 720px) {
   .牌名 {
@@ -235,5 +605,18 @@ tr:last-child td {
   }
   .导内 {
     padding: 0.45rem 0.75rem;
+  }
+  .世代卡组 {
+    grid-template-columns: 1fr;
+  }
+  .闸表单 select {
+    min-width: 0;
+    width: 100%;
+  }
+  .闸表单 label {
+    flex: 1 1 100%;
+  }
+  .点详情 {
+    padding-left: 0;
   }
 }

@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from app.db import 连接
-from app.modules import 插脊枚举
+from app.modules import 插脊枚举, 描述符世代钉
 
 api = APIRouter()
 
@@ -24,6 +24,25 @@ class 钉入(BaseModel):
 
 class 口号入(BaseModel):
     口号: str = "口甲"
+
+
+class 升代入(BaseModel):
+    口号: str = "口甲"
+    期望世代: int | None = None
+
+
+class 世代钉入(BaseModel):
+    结点号: str
+    接口序: int = 0
+    幂等键: str = ""
+
+
+def _世代异常转(e: 描述符世代钉.世代异常) -> HTTPException:
+    # 错码放进 detail，测试与前端都可断言；升代/核证路径彼此独立。
+    return HTTPException(
+        status_code=e.状态,
+        detail={"错码": e.错码, "消息": str(e)},
+    )
 
 
 def _rows(sql: str, args=()):
@@ -159,6 +178,82 @@ def 拔(body: 口号入):
 def 枚口核(口号: str | None = None):
     c = 连接()
     try:
-        return 插脊枚举.枚口核(c, 口号)
+        out = 插脊枚举.枚口核(c, 口号)
+        # 组合层把世代摘要/证据有无并进枚口核行；世代逻辑全部在描述符世代钉模块。
+        try:
+            核 = 描述符世代钉.核证世代(c, 口号)
+            世代by口 = {r["口号"]: r for r in 核["口摘要"]}
+            for r in out["行"]:
+                g = 世代by口.get(r["口号"])
+                if g:
+                    r["世代"] = g["世代"]
+                    r["世代摘要"] = g["世代摘要"]
+                    r["证据有无"] = g["证据有无"]
+                    r["证据态"] = g["证据态"]
+                    r["世代核对"] = g["核对"]
+                    r["飞行中"] = g["飞行中"]
+            out["世代核证"] = {
+                "权威源": 核["权威源"],
+                "全过": 核["全过"],
+                "飞行中": 核["飞行中"],
+            }
+        except 描述符世代钉.世代异常:
+            # 口不存在等情形交给基础枚口核自身的异常处理
+            pass
+        return out
+    finally:
+        c.close()
+
+
+# ---------------------------------------------------------------------------
+# 描述符世代钉：升代与核证世代分路径，不复用插写入口
+# ---------------------------------------------------------------------------
+
+@api.post("/api/世代/升代")
+def 世代升代(body: 升代入):
+    c = 连接()
+    try:
+        try:
+            return 描述符世代钉.升代(c, body.口号, body.期望世代)
+        except 描述符世代钉.世代异常 as e:
+            raise _世代异常转(e) from e
+    finally:
+        c.close()
+
+
+@api.get("/api/世代/核证")
+def 世代核证(口号: str | None = None):
+    c = 连接()
+    try:
+        try:
+            return 描述符世代钉.核证世代(c, 口号)
+        except 描述符世代钉.世代异常 as e:
+            raise _世代异常转(e) from e
+    finally:
+        c.close()
+
+
+@api.get("/api/世代/读闸")
+def 世代读闸(结点号: str):
+    c = 连接()
+    try:
+        try:
+            return 描述符世代钉.世代读闸(c, 结点号)
+        except 描述符世代钉.世代异常 as e:
+            raise _世代异常转(e) from e
+    finally:
+        c.close()
+
+
+@api.post("/api/世代/钉占位")
+def 世代钉占位路由(body: 世代钉入):
+    c = 连接()
+    try:
+        try:
+            return 描述符世代钉.世代钉占位(
+                c, body.结点号, body.接口序, body.幂等键
+            )
+        except 描述符世代钉.世代异常 as e:
+            raise _世代异常转(e) from e
     finally:
         c.close()
